@@ -1,0 +1,29 @@
+{
+  "name": "challenge4-contract-storm",
+  "version": "1.0.0",
+  "description": "High-throughput cross-shard execution engine for Contract Storm",
+  "main": "index.js",
+  "scripts": {
+    "create-wallets": "ts-node src/setup/1_createWallets.ts",
+    "fund": "ts-node src/setup/2_fundWallets.ts",
+    "wrap": "ts-node src/setup/3_wrapEgld.ts",
+    "deploy": "ts-node src/setup/4_deployForwarders.ts",
+    "reset-workers": "del wallets\\workers.json",
+    "setup-fresh": "npm run reset-workers && npm run create-wallets && npm run fund && npm run wrap && npm run deploy",
+    "spray": "ts-node src/spray.ts",
+    "dashboard": "ts-node src/dashboard.ts"
+  },
+  "dependencies": {
+    "@multiversx/sdk-core": "^13.1.0",
+    "@multiversx/sdk-network-providers": "^2.2.0",
+    "@multiversx/sdk-wallet": "^4.2.0",
+    "axios": "^1.13.6",
+    "bignumber.js": "^9.1.2",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}
